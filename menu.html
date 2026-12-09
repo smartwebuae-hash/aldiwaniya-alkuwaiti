@@ -268,9 +268,9 @@ window.CONFIG = {
   REST_LNG: 0,
   LOCATION: "اكتب المدينة والمنطقة هنا",
   CURRENCY: "درهم",
-  // لاحقاً لو حبيت تربط المنيو بقاعدة بيانات Supabase خاصة بالمطعم (اختياري)
-  SUPABASE_URL: "",
-  SUPABASE_KEY: ""
+  // قاعدة البيانات اللي تعدّلها لوحة التحكم (menu-admin.html)
+  SUPABASE_URL: "https://vfveyjvwckeizylxtbwn.supabase.co",
+  SUPABASE_KEY: "sb_publishable_SlvZIUGorW4ukvzJV7JgzQ_S7Q6yss9"
 };
 </script>
 <script>
@@ -610,8 +610,8 @@ async function loadMenu(){
     try{
       const sb=supabase.createClient(c.SUPABASE_URL,c.SUPABASE_KEY);
       const [s,i]=await Promise.all([
-        sb.from('menu_sections').select('*').order('sort').order('title'),
-        sb.from('menu_items').select('*').eq('active',true).order('sort').order('id')]);
+        sb.from('diwaniya_menu_sections').select('*').order('sort').order('title'),
+        sb.from('diwaniya_menu_items').select('*').eq('active',true).order('sort').order('id')]);
       if(!s.error&&!i.error&&i.data.length) return fromDb(s.data,i.data);
     }catch(e){console.warn(e)}
   }
