@@ -11,7 +11,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://vfveyjvwckeizylxtbwn.supabase.co" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --bg:#F7F0E6; --card:#FFFFFF; --line:#E6D8C4; --ink:#2A1A0E; --muted:#7A6555;
@@ -601,24 +603,34 @@ function fromDb(secs,items){
       sizes:(i.sizes&&i.sizes.length)?i.sizes.map(z=>[z.label,z.price]):null,txt:i.price_text||'',d:i.description||'',img:i.image_url||''}))
   })).filter(s=>s.items.length);
 }
-function loadSb(){return new Promise(r=>{if(window.supabase)return r();const s=document.createElement('script');
-  s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.79.0/dist/umd/supabase.js';s.onload=s.onerror=()=>r();document.head.appendChild(s)})}
-async function loadMenu(){
+/* تحميل سريع: يعرض المنيو فوراً من نسخة محفوظة في الجوال (أو المنيو الافتراضي)،
+   وبعدين يجيب آخر نسخة من قاعدة البيانات بالخلفية مباشرة (بدون مكتبة خارجية) ويحدّث لو تغيّر شي. */
+const MENU_KEY='dk_menu_v1';
+function showMenu(m){all.length=0;n=0;render(m);window.TK_MENU=m;if(window.tkChatSetMenu)tkChatSetMenu(m)}
+function cachedMenu(){try{const r=JSON.parse(localStorage.getItem(MENU_KEY)||'null');if(r&&r.s&&r.i&&r.i.length)return r}catch(e){}return null}
+async function fetchRows(){
   const c=window.CONFIG||{};
-  if(c.SUPABASE_URL&&c.SUPABASE_KEY)await loadSb();
-  if(window.supabase&&c.SUPABASE_URL&&/^https:/.test(c.SUPABASE_URL)){
-    try{
-      const sb=supabase.createClient(c.SUPABASE_URL,c.SUPABASE_KEY);
-      const [s,i]=await Promise.all([
-        sb.from('diwaniya_menu_sections').select('*').order('sort').order('title'),
-        sb.from('diwaniya_menu_items').select('*').eq('active',true).order('sort').order('id')]);
-      if(!s.error&&!i.error&&i.data.length) return fromDb(s.data,i.data);
-    }catch(e){console.warn(e)}
-  }
-  return window.DEFAULT_MENU;
+  if(!(c.SUPABASE_URL&&c.SUPABASE_KEY&&/^https:/.test(c.SUPABASE_URL)))return null;
+  const h={headers:{apikey:c.SUPABASE_KEY,Accept:'application/json'},cache:'no-store'};
+  const base=c.SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/';
+  const [s,i]=await Promise.all([
+    fetch(base+'diwaniya_menu_sections?select=*&order=sort.asc,title.asc',h).then(r=>r.ok?r.json():null),
+    fetch(base+'diwaniya_menu_items?select=*&active=eq.true&order=sort.asc,id.asc',h).then(r=>r.ok?r.json():null)]);
+  return (Array.isArray(s)&&Array.isArray(i)&&i.length)?{s,i}:null;
 }
-menuEl.innerHTML='<p class="empty" style="display:block">جاري تحميل المنيو…</p>';
-loadMenu().then(m=>{render(m);window.TK_MENU=m;if(window.tkChatSetMenu)tkChatSetMenu(m)}); drawFab(false);
+(function(){
+  const hit=cachedMenu();
+  let shown=hit?JSON.stringify(hit):'';
+  showMenu(hit?fromDb(hit.s,hit.i):window.DEFAULT_MENU);
+  drawFab(false);
+  fetchRows().then(r=>{
+    if(!r)return;
+    const js=JSON.stringify(r);
+    try{localStorage.setItem(MENU_KEY,js)}catch(e){}
+    if(js===shown)return;
+    const y=scrollY; showMenu(fromDb(r.s,r.i)); scrollTo(0,y);
+  }).catch(e=>console.warn(e));
+})();
 /* دوال مساعدة للسلة */
 window.tkImg=imgUrl;
 window.tkGetCart=()=>cart.map(c=>Object.assign({},c));
@@ -630,5 +642,6 @@ window.tkAddToCart=(it,i)=>{
   saveCart(); drawFab(true);
 };
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>

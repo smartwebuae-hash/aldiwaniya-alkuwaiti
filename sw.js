@@ -1,11 +1,12 @@
 /* تطبيق الديوانية الكويتي: يخلي الموقع قابل للتثبيت ويفتح صفحة الروابط بسرعة على الجوال.
    - صفحة الروابط وصورها: تفتح فوراً من نسخة الجوال، وتتحدّث بالخلفية (أي تعديل يبان من الفتحة اللي بعدها).
    - خطوط جوجل: تُحفظ بعد أول مرة عشان ما تنتظر النت.
-   باقي الصفحات (المنيو، اللوحات…) تمر مباشرة بدون أي تخزين. */
-var CACHE = 'diwaniya-app-v11';
+   صفحة المنيو: تفتح فوراً من النسخة المحفوظة وتتحدّث بالخلفية.
+   باقي الصفحات (لوحة التحكم…) تمر مباشرة بدون أي تخزين. */
+var CACHE = 'diwaniya-app-v12';
 var FONTS = 'diwaniya-fonts-v1';
 var HOME = './index.html';
-var ASSETS = ['./', HOME, './logo-v7.webp', './wall.webp', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-64.png'];
+var ASSETS = ['./', HOME, './menu.html', './logo-v7.webp', './wall.webp', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-64.png'];
 var STATIC = /\/(logo-v7\.webp|wall\.webp|icon-192\.png|icon-512\.png|apple-touch-icon\.png|favicon-64\.png)$/;
 
 self.addEventListener('install', function (e) {
@@ -43,6 +44,7 @@ self.addEventListener('fetch', function (e) {
   }
   if (url.origin !== location.origin) return;
   if (req.mode === 'navigate') {
+    if (/menu\.html$/.test(url.pathname)) { e.respondWith(fresh(e, req, './menu.html')); return; }
     if (!/(\/|index\.html)$/.test(url.pathname)) return;
     e.respondWith(fresh(e, req, /\/$/.test(url.pathname) ? './' : HOME));
     return;
