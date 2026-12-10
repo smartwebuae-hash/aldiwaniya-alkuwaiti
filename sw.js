@@ -2,11 +2,11 @@
    - صفحة الروابط وصورها: تفتح فوراً من نسخة الجوال، وتتحدّث بالخلفية (أي تعديل يبان من الفتحة اللي بعدها).
    - خطوط جوجل: تُحفظ بعد أول مرة عشان ما تنتظر النت.
    باقي الصفحات (المنيو، اللوحات…) تمر مباشرة بدون أي تخزين. */
-var CACHE = 'diwaniya-app-v6';
+var CACHE = 'diwaniya-app-v7';
 var FONTS = 'diwaniya-fonts-v1';
 var HOME = './index.html';
-var ASSETS = ['./', HOME, './logo-v6.webp', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-64.png'];
-var STATIC = /\/(logo-v6\.webp|icon-192\.png|icon-512\.png|apple-touch-icon\.png|favicon-64\.png)$/;
+var ASSETS = ['./', HOME, './logo-v7.webp', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-64.png'];
+var STATIC = /\/(logo-v7\.webp|icon-192\.png|icon-512\.png|apple-touch-icon\.png|favicon-64\.png)$/;
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).catch(function () {}));
