@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<style>html,body{background:#c2a07a linear-gradient(180deg,#d2b48e,#b38f69) fixed}</style>
+<style>html,body{background:#2b2825 linear-gradient(180deg,#34302c,#1f1d1b) fixed}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon-64.png">
@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Amiri:wght@400;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Amiri:wght@400;700&display=swap"></noscript>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#c2a07a">
+<meta name="theme-color" content="#2b2825">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="الديوانية الكويتي">
@@ -62,7 +62,7 @@
   body{
     font-family:'Tajawal','FreeSerif',sans-serif;
     min-height:100vh;
-    background-color:#c2a07a;
+    background-color:#2b2825;
     color:var(--cream);
     display:flex;
     justify-content:center;
@@ -586,20 +586,22 @@
   .zoom-x{position:fixed;z-index:61;top:calc(14px + env(safe-area-inset-top));inset-inline-start:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:20px;cursor:pointer}
 
   /* ================= التصميم الجديد ================= */
-  body{background:#c2a07a}
+  body{background:#2b2825}
+  /* خلفية غامقة مثل جدار المطعم الحقيقي: رمادي بني دافئ مع ملمس جبس خفيف */
   body::before{content:"";position:fixed;inset:0;z-index:-2;
     background:
-      radial-gradient(70% 45% at 50% -5%,rgba(245,232,205,.9) 0%,rgba(225,200,165,.6) 35%,transparent 70%),
-      radial-gradient(60% 40% at 105% 40%,rgba(170,135,95,.7),transparent 70%),
-      radial-gradient(60% 40% at -5% 70%,rgba(150,115,80,.6),transparent 70%),
-      radial-gradient(90% 50% at 50% 110%,rgba(185,150,110,.6),transparent 70%),
-      linear-gradient(180deg,#d2b48e 0%,#c2a07a 40%,#b38f69 75%,#a07d58 100%)}
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(75% 38% at 50% 12%,rgba(255,196,120,.20) 0%,rgba(255,170,80,.07) 45%,transparent 75%),
+      radial-gradient(70% 50% at 50% 50%,rgba(70,63,57,.55),transparent 80%),
+      radial-gradient(120% 80% at 50% 50%,transparent 55%,rgba(0,0,0,.45) 100%),
+      linear-gradient(180deg,#36322e 0%,#2e2a27 40%,#272422 75%,#1e1c1a 100%);
+    background-size:240px 240px,auto,auto,auto,auto;background-blend-mode:soft-light,normal,normal,normal,normal}
   body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23f8d896' stroke-width='1' opacity='.55'%3E%3Cpath d='M40 6l9.9 24.1L74 40l-24.1 9.9L40 74l-9.9-24.1L6 40l24.1-9.9z'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='5'/%3E%3Cpath d='M0 0l12 12M80 0L68 12M0 80l12-12M80 80L68 68'/%3E%3C/g%3E%3C/svg%3E");background-size:80px 80px;opacity:.14;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23f8d896' stroke-width='1' opacity='.55'%3E%3Cpath d='M40 6l9.9 24.1L74 40l-24.1 9.9L40 74l-9.9-24.1L6 40l24.1-9.9z'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='5'/%3E%3Cpath d='M0 0l12 12M80 0L68 12M0 80l12-12M80 80L68 68'/%3E%3C/g%3E%3C/svg%3E");background-size:80px 80px;opacity:.06;
     -webkit-mask:linear-gradient(180deg,transparent 0%,#000 30%,#000 75%,transparent 100%);
             mask:linear-gradient(180deg,transparent 0%,#000 30%,#000 75%,transparent 100%)}
   .ember-glow{position:fixed;left:50%;top:-140px;width:520px;height:520px;margin-left:-260px;border-radius:50%;z-index:-1;pointer-events:none;
-    background:radial-gradient(circle,rgba(255,245,225,.45),rgba(220,190,150,0) 65%);animation:emberPulse 7s ease-in-out infinite}
+    background:radial-gradient(circle,rgba(255,200,130,.16),rgba(255,170,80,0) 65%);animation:emberPulse 7s ease-in-out infinite}
   @keyframes emberPulse{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
   @media (prefers-reduced-motion:reduce){.ember-glow{animation:none}}
   body{padding-top:76px}
